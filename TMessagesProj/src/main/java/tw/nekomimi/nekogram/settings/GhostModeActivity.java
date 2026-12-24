@@ -4,7 +4,18 @@ import static org.telegram.messenger.LocaleController.getString;
 import static org.telegram.ui.LaunchActivity.getLastFragment;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -15,12 +26,17 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
+import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.CheckBoxCell;
 import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Cells.TextCheckCell2;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
+import org.telegram.ui.Components.AvatarDrawable;
+import org.telegram.ui.Components.BackupImageView;
 import org.telegram.ui.Components.BulletinFactory;
+import org.telegram.ui.Components.LayoutHelper;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -36,12 +52,15 @@ import xyz.nextalone.nagram.NaConfig;
 
 public class GhostModeActivity extends BaseNekoSettingsActivity {
 
-    /** Conta cuja configuracao esta sendo editada no selecionador. */
-    private int editingAccount = UserConfig.selectedAccount;
+    private static final int MENU_ACCOUNT_GLOBAL = 1000;
+    private static final int MENU_ACCOUNT_BASE = 1001;
+
+    /** Conta editada no selecionador; -1 = configuracoes globais, como no AyuGram. */
+    private int editingAccount = -1;
     private final ArrayList<Integer> accounts = new ArrayList<>();
-    private int accountHeaderRow;
-    private int accountRowsStart;
-    private int accountRowsEnd;
+    private ActionBarMenuItem accountItem;
+    private BackupImageView accountAvatarView;
+    private ImageView globalIconView;
 
     private int ghostEssentialsHeaderRow;
     private int ghostModeToggleRow;
@@ -83,21 +102,8 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
                 accounts.add(account);
             }
         }
-        if (!accounts.contains(editingAccount)) {
-            editingAccount = accounts.contains(UserConfig.selectedAccount)
-                    ? UserConfig.selectedAccount
-                    : (accounts.isEmpty() ? UserConfig.selectedAccount : accounts.get(0));
-        }
-        // Selecionador de contas, como no AyuGram: so aparece com mais de uma conta.
-        if (accounts.size() > 1) {
-            accountHeaderRow = addRow();
-            accountRowsStart = rowCount;
-            for (int account : accounts) {
-                addRow();
-            }
-            accountRowsEnd = rowCount;
-        } else {
-            accountHeaderRow = accountRowsStart = accountRowsEnd = -1;
+        if (editingAccount >= 0 && !accounts.contains(editingAccount)) {
+            editingAccount = -1;
         }
 
         ghostEssentialsHeaderRow = addRow("ghostEssentialsHeader");
@@ -133,10 +139,136 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
     @Override
     public boolean onFragmentCreate() {
         super.onFragmentCreate();
+        normalizeExclusive(-1);
         for (int account : accounts) {
             normalizeExclusive(account);
         }
         return true;
+    }
+
+    @Override
+    public ActionBar createActionBar(Context context) {
+        ActionBar actionBar = super.createActionBar(context);
+        actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
+            @Override
+            public void onItemClick(int id) {
+                if (id == -1) {
+                    finishFragment();
+                } else if (id == MENU_ACCOUNT_GLOBAL) {
+                    selectEditingAccount(-1);
+                } else if (id >= MENU_ACCOUNT_BASE) {
+                    selectEditingAccount(id - MENU_ACCOUNT_BASE);
+                }
+            }
+        });
+        return actionBar;
+    }
+
+    @Override
+    public View createView(Context context) {
+        View view = super.createView(context);
+        setupAccountSelector(context);
+        return view;
+    }
+
+    private void selectEditingAccount(int account) {
+        editingAccount = account;
+        normalizeExclusive(account);
+        updateAccountSelector();
+        if (listAdapter != null) {
+            listAdapter.notifyDataSetChanged();
+        }
+    }
+
+    /** Botao de avatar no canto, com popup de contas igual ao AyuGram. */
+    private void setupAccountSelector(Context context) {
+        accountItem = actionBar.createMenu().addItem(0, 0);
+        accountItem.setContentDescription(getString(R.string.GhostGlobalSettings));
+
+        globalIconView = new ImageView(context);
+        globalIconView.setImageResource(R.drawable.baseline_group_24);
+        globalIconView.setColorFilter(new PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.MULTIPLY));
+        globalIconView.setBackground(globalCircle());
+        globalIconView.setPadding(AndroidUtilities.dp(7), AndroidUtilities.dp(7), AndroidUtilities.dp(7), AndroidUtilities.dp(7));
+        globalIconView.setClickable(false);
+        accountItem.addView(globalIconView, LayoutHelper.createFrame(36, 36, Gravity.CENTER));
+
+        accountAvatarView = new BackupImageView(context);
+        accountAvatarView.setRoundRadius(AndroidUtilities.dp(18));
+        accountAvatarView.setClickable(false);
+        accountItem.addView(accountAvatarView, LayoutHelper.createFrame(36, 36, Gravity.CENTER));
+
+        updateAccountSelector();
+    }
+
+    private GradientDrawable globalCircle() {
+        GradientDrawable circle = new GradientDrawable();
+        circle.setShape(GradientDrawable.OVAL);
+        circle.setColor(0xFFF5A623);
+        return circle;
+    }
+
+    private void updateAccountSelector() {
+        if (accountItem == null) {
+            return;
+        }
+        boolean global = editingAccount < 0;
+        globalIconView.setVisibility(global ? View.VISIBLE : View.GONE);
+        accountAvatarView.setVisibility(global ? View.GONE : View.VISIBLE);
+        if (!global) {
+            AvatarDrawable avatarDrawable = new AvatarDrawable();
+            avatarDrawable.setTextSize(AndroidUtilities.dp(12));
+            var user = UserConfig.getInstance(editingAccount).getCurrentUser();
+            avatarDrawable.setInfo(user);
+            accountAvatarView.getImageReceiver().setCurrentAccount(editingAccount);
+            accountAvatarView.setForUserOrChat(user, avatarDrawable);
+        }
+
+        accountItem.removeAllSubItems();
+        int width = AndroidUtilities.dp(280);
+        accountItem.addSubItem(MENU_ACCOUNT_GLOBAL, createGlobalRow(), width, AndroidUtilities.dp(64));
+        for (int account : accounts) {
+            AccountCell cell = new AccountCell(getContext());
+            cell.setAccount(account, account == editingAccount, false);
+            accountItem.addSubItem(MENU_ACCOUNT_BASE + account, cell, width, AndroidUtilities.dp(56));
+        }
+    }
+
+    private View createGlobalRow() {
+        Context context = getContext();
+        FrameLayout row = new FrameLayout(context);
+
+        ImageView icon = new ImageView(context);
+        icon.setImageResource(R.drawable.baseline_group_24);
+        icon.setColorFilter(new PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.MULTIPLY));
+        GradientDrawable circle = globalCircle();
+        if (editingAccount < 0) {
+            circle.setStroke(AndroidUtilities.dp(2), Theme.getColor(Theme.key_switchTrackChecked));
+        }
+        icon.setBackground(circle);
+        icon.setPadding(AndroidUtilities.dp(7), AndroidUtilities.dp(7), AndroidUtilities.dp(7), AndroidUtilities.dp(7));
+        row.addView(icon, LayoutHelper.createFrame(36, 36, Gravity.LEFT | Gravity.CENTER_VERTICAL, 16, 0, 0, 0));
+
+        LinearLayout texts = new LinearLayout(context);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        texts.setGravity(Gravity.CENTER_VERTICAL);
+        TextView title = new TextView(context);
+        title.setText(getString(R.string.GhostGlobalSettings));
+        title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
+        title.setTypeface(AndroidUtilities.getTypeface("fonts/rmedium.ttf"));
+        title.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
+        title.setSingleLine(true);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        texts.addView(title, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+        TextView subtitle = new TextView(context);
+        subtitle.setText(getString(R.string.GhostGlobalSettingsInfo));
+        subtitle.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
+        subtitle.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
+        subtitle.setSingleLine(true);
+        subtitle.setEllipsize(TextUtils.TruncateAt.END);
+        texts.addView(subtitle, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+        row.addView(texts, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.LEFT | Gravity.TOP, 68, 0, 16, 0));
+        return row;
     }
 
     @Override
@@ -175,11 +307,7 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
 
     @Override
     protected void onItemClick(View view, int position, float x, float y) {
-        if (accountRowsStart >= 0 && position >= accountRowsStart && position < accountRowsEnd) {
-            editingAccount = accounts.get(position - accountRowsStart);
-            normalizeExclusive(editingAccount);
-            listAdapter.notifyDataSetChanged();
-        } else if (position == ghostModeToggleRow) {
+        if (position == ghostModeToggleRow) {
             ghostModeMenuExpanded ^= true;
             updateRows();
             listAdapter.notifyItemChanged(ghostModeToggleRow, PARTIAL);
@@ -347,17 +475,12 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
             if (type == TYPE_CHECKBOX2) {
                 return holder.itemView.isEnabled();
             }
-            return type == TYPE_CHECK || type == TYPE_CHECK2 || type == TYPE_ACCOUNT;
+            return type == TYPE_CHECK || type == TYPE_CHECK2;
         }
 
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position, boolean payload) {
             switch (holder.getItemViewType()) {
-                case TYPE_ACCOUNT:
-                    AccountCell accountCell = (AccountCell) holder.itemView;
-                    int account = accounts.get(position - accountRowsStart);
-                    accountCell.setAccount(account, account == editingAccount, position + 1 != accountRowsEnd);
-                    break;
                 case TYPE_SHADOW:
                     holder.itemView.setBackground(Theme.getThemedDrawable(mContext,
                             position == bottomDividerRow ? R.drawable.greydivider_bottom : R.drawable.greydivider,
@@ -385,9 +508,7 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
                     break;
                 case TYPE_HEADER:
                     HeaderCell headerCell = (HeaderCell) holder.itemView;
-                    if (position == accountHeaderRow) {
-                        headerCell.setText(getString(R.string.GhostAccountHeader));
-                    } else if (position == ghostEssentialsHeaderRow) {
+                    if (position == ghostEssentialsHeaderRow) {
                         headerCell.setText(getString(R.string.GhostEssentialsHeader));
                     } else if (position == interfaceHeaderRow) {
                         headerCell.setText(getString(R.string.OEGhostInterfaceHeader));
@@ -468,10 +589,8 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
 
         @Override
         public int getItemViewType(int position) {
-            if (position == accountHeaderRow || position == ghostEssentialsHeaderRow || position == interfaceHeaderRow) {
+            if (position == ghostEssentialsHeaderRow || position == interfaceHeaderRow) {
                 return TYPE_HEADER;
-            } else if (accountRowsStart >= 0 && position >= accountRowsStart && position < accountRowsEnd) {
-                return TYPE_ACCOUNT;
             } else if (position == sendWithoutSoundNoticeRow || position == bottomDividerRow) {
                 return TYPE_SHADOW;
             } else if (position == ghostModeNoticeRow || position == markReadAfterSendNoticeRow || position == scheduledSendNoticeRow) {

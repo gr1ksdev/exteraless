@@ -362,7 +362,7 @@ public class NekoConfig {
         boolean sendOnlineNow = !newState
                 && !GhostAccountConfig.bool(account, sendOfflinePacketAfterOnlineLocked)
                 && GhostAccountConfig.bool(account, sendOfflinePacketAfterOnline);
-        AyuGhostUtils.performStatusRequest(account, sendOnlineNow);
+        AyuGhostUtils.performStatusRequest(account >= 0 ? account : UserConfig.selectedAccount, sendOnlineNow);
     }
 
     private static final List<Pair<ConfigItem, ConfigItem>> ghostToggleItems = Arrays.asList(

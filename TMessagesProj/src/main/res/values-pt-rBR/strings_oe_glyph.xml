@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Строки интеграции с Nothing Glyph. -->
+<resources>
+    <string name="OEGlyphTitle">Nothing Glyph</string>
+    <string name="OEGlyphEnable">Ativar Glyph</string>
+    <string name="OEGlyphNewMessage">Novas mensagens</string>
+    <string name="OEGlyphCalls">Chamadas recebidas</string>
+    <string name="OEGlyphRecording">Gravação</string>
+    <string name="OEGlyphScreenOff">Somente com a tela desligada</string>
+    <string name="OEGlyphPreview">Pré-visualizar</string>
+    <string name="OEGlyphUnsupported">A Glyph Interface só está disponível em celulares Nothing</string>
+    <string name="OEGlyphInfo">Conversas silenciadas não acionam os alertas do Glyph.</string>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="OpenExteraInfo">Ajuste seu Telegram do seu jeito</string>
+
+
+    <string name="OpenExteraChats">Conversas e mídia</string>
+    <string name="AddCommaAfterMention">Adicionar vírgula após menção</string>
+
+
+    <string name="OpenExteraCategories">Categorias</string>
+    <string name="OpenExteraGeneral">Geral</string>
+    <string name="OpenExteraAppearance">Aparência</string>
+    <string name="OpenExteraPrivacy">Privacidade e AyuMoments</string>
+    <string name="OpenExteraAiAndTranslate">IA e tradução</string>
+    <string name="OpenExteraOther">Dados e diagnóstico</string>
+
+    <string name="OpenExteraLinks">Links</string>
+    <string name="OpenExteraSource">Código-fonte</string>
+    <string name="QrTitleLink">Link</string>
+    <string name="QrTitleWifi">Rede Wi-Fi</string>
+    <string name="QrTitleLogin">Código de login do Telegram</string>
+    <string name="QrTitleText">Texto escaneado</string>
+    <string name="QrWifiOpenSettings">Abrir configurações de Wi-Fi</string>
+    <string name="QrWifiCopyPassword">Copiar senha</string>
+    <string name="QrWifiPasswordCopied">Senha copiada</string>
+    <string name="QrWifiUnknownNetwork">O nome da rede não está no código</string>
+    <string name="QrLoginHint">Este código faz login em uma conta. Use Configurações → Dispositivos → Vincular dispositivo desktop — essa tela verifica o código e protege sua conta.</string>
+    <string name="QrLoginConfirm">Este código conecta um novo dispositivo à sua conta. Permita apenas se você estiver fazendo login no seu próprio dispositivo.</string>
+    <string name="AppIconsSelect">Selecionar</string>
+    <string name="AppIconsKeep">Manter este</string>
+    <string name="OpenExteraPreferences">Preferências do exteraless</string>
+    <string name="OEDownloadEmojiPacks">Baixar pacotes de emoji</string>
+
+    <string name="OESubtitles">Legendas</string>
+    <string name="OEChooseSubtitles">Escolher legendas</string>
+    <string name="OEDisableSubtitles">Desativar legendas</string>
+    <string name="OESubtitlesAdded">Legendas ativadas.</string>
+    <string name="OESubtitlesRemoved">Legendas desativadas.</string>
+    <string name="OESubtitlesLoadError">Não foi possível carregar as legendas.</string>
+    <string name="OESubtitlesUnsupportedFormat">Formato de legenda não suportado.</string>
+    <string name="ProxyDisableOn">Desativar proxy</string>
+    <string name="ProxyDisableNever">Nunca</string>
+    <string name="ProxyDisableAlways">Sempre</string>
+    <string name="ProxyDisableOnMobileData">Dados móveis</string>
+    <string name="MainTabsHideCallsSettings">Ocultar aba Chamadas</string>
+    <string name="MainTabsHideProfile">Ocultar aba Perfil</string>
+    <string name="OEBotWebViewUpdate">Atualizar WebView</string>
+    <string name="OEBotWebViewInitFailed">O WebView não iniciou. Tente reiniciar o app.\n\n%1$s\n%2$s</string>
+    <string name="OEProfilerStart">Iniciar profiler de travamentos</string>
+    <string name="OEProfilerStop">Parar profiler e compartilhar relatório</string>
+    <string name="OEProfilerStarted">O profiler está rodando. Use o app normalmente e depois pare-o aqui.</string>
+    <string name="OEProfilerShareLast">Compartilhar último relatório do profiler</string>
+    <string name="OEEnergyProfilerStart">Iniciar profiler de energia</string>
+    <string name="OEEnergyProfilerStop">Parar profiler de energia e compartilhar relatório</string>
+    <string name="OEEnergyProfilerStarted">O profiler de energia está rodando, também em segundo plano e após reinicializações. Use o celular normalmente por algumas horas e depois pare-o aqui.</string>
+    <string name="OEEnergyProfilerShareCurrent">Compartilhar relatório de energia até agora</string>
+    <string name="OEEnergyProfilerShareLast">Compartilhar último relatório de energia</string>
+    <string name="OEPluginToggleLogShare">Compartilhar log de ativação de plugins</string>
+    <string name="OEProfileIdDate">Data de registro e entrada</string>
+    <string name="OEProfileAccountCreated">**%1$s** entrou no Telegram %2$s</string>
+    <string name="OEProfileJoinedChat">Você entrou em **%1$s** em %2$s</string>
+    <string name="OEProfileJoinedChannel">Você se inscreveu em **%1$s** em %2$s</string>
+    <string name="OEProfileChatCreated">**%1$s** foi criado em %2$s</string>
+    <string name="OEProfileJoinDateUnknown">Data de entrada indisponível</string>
+    <string name="EditAndForward">Editar e encaminhar</string>
+</resources>

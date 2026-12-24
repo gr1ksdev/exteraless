@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- exteraless: Icon Packs -->
+    <string name="IconPacks">Pacotes de ícones</string>
+    <string name="IconPacksBuiltInHeader">Pacotes integrados</string>
+    <string name="IconPacksBaseCredits">Licenças: Solar Icon Set (CC BY 4.0) e Remix Icon (Apache 2.0).</string>
+    <string name="IconPacksHint">Segure um pacote para reordenar, editar ou excluir. Pacotes mais acima na lista têm prioridade.</string>
+    <string name="IconPackEnable">Ativar pacotes personalizados</string>
+    <string name="IconPackInstalledHeader">Pacotes personalizados</string>
+    <string name="IconPackInstall">Instalar pacote</string>
+    <string name="IconPackInstalledToast">Pacote de ícones instalado</string>
+    <string name="IconPackDelete">Excluir pacote</string>
+    <string name="IconPackDeleteInfo">Tem certeza de que deseja excluir %1$s?</string>
+    <string name="IconPackRestartHint">Reinicie o app para aplicar em tudo</string>
+
+    <string name="IconPackIconCount_one">%1$d ícone</string>
+    <string name="IconPackIconCount_two">%1$d ícones</string>
+    <string name="IconPackIconCount_few">%1$d ícones</string>
+    <string name="IconPackIconCount_many">%1$d ícones</string>
+    <string name="IconPackIconCount_other">%1$d ícones</string>
+
+    <string name="IconPackErrorInvalidArchive">O arquivo do pacote de ícones é inválido.</string>
+    <string name="IconPackErrorMissingMetadata">Falta o metadata.json no arquivo do pacote de ícones.</string>
+    <string name="IconPackErrorMetadataTooLarge">Os metadados do pacote de ícones são grandes demais.</string>
+    <string name="IconPackErrorInvalidMetadata">Os metadados do pacote de ícones são inválidos.</string>
+    <string name="IconPackErrorTooManyFiles">O pacote de ícones contém arquivos demais.</string>
+    <string name="IconPackErrorArchiveTooLarge">O pacote de ícones é grande demais.</string>
+    <string name="IconPackErrorFileTooLarge">Um dos arquivos de ícone é grande demais.</string>
+    <string name="IconPackErrorCompressionRatioTooHigh">O arquivo do pacote de ícones está comprimido demais.</string>
+    <string name="IconPackErrorStorage">Não foi possível salvar o pacote de ícones.</string>
+    <string name="IconPackErrorUnknown">Não foi possível instalar o pacote de ícones.</string>
+
+    <!-- Точечная замена иконок -->
+    <string name="IconPackCreate">Criar pacote de ícones</string>
+    <string name="IconPackName">Nome do pacote</string>
+    <string name="IconPackEditIcons">Substituir ícones</string>
+    <string name="IconPackEditIconsHint">Abra qualquer tela e toque no botão flutuante para substituir os ícones que você vê.</string>
+    <string name="IconPickerFinish">Concluir</string>
+    <string name="IconPickerAllIcons">Todos os ícones</string>
+    <string name="IconPickerReplacedIcons">Ícones substituídos</string>
+    <string name="IconPickerNotReplacedIcons">Ícones não substituídos</string>
+    <string name="IconPickerSaveAndExit">Salvar e sair</string>
+    <string name="IconPickerReplaceIcon">Substituir ícone</string>
+    <string name="IconPickerOriginal">Original</string>
+    <string name="IconPickerCurrent">Atual</string>
+    <string name="IconPickerSelectImage">Selecionar imagem</string>
+    <string name="IconPickerClipboardEmpty">Não há imagem na área de transferência.</string>
+    <string name="IconPackPriorityUp">Prioridade maior</string>
+    <string name="IconPackPriorityDown">Prioridade menor</string>
+    <string name="IconPackAuthor">Autor</string>
+    <string name="IconPackAuthorOptional">Autor (opcional)</string>
+    <string name="IconPackNoAuthor">Desconhecido</string>
+    <string name="IconPackVersion">Versão</string>
+    <string name="IconPackEditInfo">Editar informações do pacote</string>
+    <string name="IconPackNameCannotBeEmpty">O nome do pacote não pode estar vazio.</string>
+    <string name="IconPackRename">Renomear</string>
+    <string name="IconPackIconsCount">%1$d ícones</string>
+</resources>

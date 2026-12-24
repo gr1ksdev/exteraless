@@ -1,7 +1,157 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- exteraless: Appearance screen (ported from exteraGram) -->
+
+    <string name="OEAppearanceTitle">Aparência</string>
+
+    <!-- Avatars -->
+    <string name="OEAppearanceAvatarCorners">Cantos do avatar</string>
+    <string name="OEAppearanceAvatarCornersLeft">Quadrado</string>
+    <string name="OEAppearanceAvatarCornersRight">Círculo</string>
+    <string name="OEAppearanceSingleCornerRadius">Raio único dos cantos</string>
+    <string name="OEAppearanceSingleCornerRadiusInfo">Os fóruns usam o mesmo formato de avatar das conversas.</string>
+
+    <!-- Chat List -->
+    <string name="OEAppearanceChatList">Lista de conversas</string>
+    <string name="OEAppearanceForceSnow">Forçar flocos de neve</string>
+    <string name="OEAppearanceHideActionBarStatus">Ocultar status</string>
+    <string name="OEAppearanceCenterTitle">Centralizar título</string>
+    <string name="OEAppearanceStories">Stories</string>
+    <string name="OEAppearanceStoriesShow">Mostrar</string>
+    <string name="OEAppearanceStoriesHideHeader">Ocultar do cabeçalho</string>
+    <string name="OEAppearanceStoriesDisable">Desativar</string>
+    <string name="OEAppearanceHideFloatingButton">Ocultar botão flutuante</string>
+    <string name="OEAppearanceHideSearchBar">Ocultar barra de pesquisa</string>
+    <string name="OEAppearanceSenderMiniAvatars">Miniavatares do remetente</string>
+    <string name="OEAppearanceSavedButton">Botão de Mensagens Salvas</string>
+    <string name="OEAppearanceSavedButtonInfo">Ao lado da pesquisa no cabeçalho da lista de conversas</string>
+    <string name="OEAppearanceForceSnowInfo">No cabeçalho, no menu lateral e nos planos de fundo das conversas</string>
+    <string name="OEAppearanceTitleText">Texto do título</string>
+    <string name="OEAppearanceTitleTextApp">@string/AppName</string>
+    <string name="OEAppearanceTitleTextUsername">Nome de usuário</string>
+    <string name="OEAppearanceTitleTextName">Primeiro nome</string>
+    <string name="OEAppearanceTitleTextCustom">Personalizado</string>
+    <string name="OEAppearanceChatListInfo">Quando \"Somente ícones\" estiver ativado para as pastas, o título principal exibirá o nome da pasta.</string>
+
+    <!-- Folders (Tabs) -->
+    <string name="OEAppearanceFolders">Pastas</string>
+    <string name="OEAppearanceInterface">Interface</string>
+    <string name="OEAppearanceTabTitleStyle">Título da pasta</string>
+    <string name="OEAppearanceTabTitleStyleTextOnly">Somente nomes</string>
+    <string name="OEAppearanceTabTitleStyleIconsOnly">Somente ícones</string>
+    <string name="OEAppearanceTabTitleStyleTextWithIcons">Nomes com ícones</string>
+    <string name="OEAppearanceTabCounter">Contador de notificações</string>
+    <string name="OEAppearanceHideAllChats">Ocultar aba \"%1$s\"</string>
+    <string name="OEAppearanceLocalPremiumFolderIcons">Permitir ícones Premium nas pastas</string>
+    <string name="OELocalFolderIconChoose">Escolher emoji personalizado</string>
+    <string name="OELocalFolderIconDeviceOnly">Os ícones de pasta com emoji personalizado só são visíveis neste aparelho.</string>
+
+    <!-- App Navigation -->
+    <string name="OEAppearanceNavigation">Navegação do app</string>
+
+    <!-- General Appearance -->
+    <string name="OEAppearanceGeneral">Geral</string>
+    <string name="OEAppearanceUseSystemFonts">Usar fontes do sistema</string>
+    <string name="OEAppearanceUseSystemEmoji">Usar emojis do sistema</string>
+    <string name="OEAppearanceSwitchStyle">Interruptores</string>
+    <string name="OEAppearanceSliderStyle">Controles deslizantes</string>
+
+    <!-- Blur &amp; Effects -->
+    <string name="OEAppearanceBlur">Opções de desfoque</string>
+    <string name="OEAppearanceForceBlur">Desfoque nas conversas</string>
+    <string name="OEAppearanceDisableAvatarBlur">Desativar desfoque do avatar</string>
+
+    <string name="OEAppearanceRestartNow">Reiniciar</string>
+    <string name="OEAppearanceNeedRestart">Reinicie o app para aplicar esta configuração.</string>
+
+    <!-- General / Sections / Blur extras (UI only) -->
+    <string name="OEAppearanceGooeyAvatar">Animação de avatar \"gelatinoso\"</string>
+    <string name="OEAppearanceCustomThemes">Temas personalizados nas conversas</string>
+    <string name="OEAppearanceSections">Seções</string>
+    <string name="OEAppearanceSectionRadius">Raio das seções</string>
+    <string name="OEAppearanceSectionRadiusOff">Desativado</string>
+    <string name="OEAppearanceSectionRadiusMax">Máx.</string>
+    <string name="OEAppearanceSeparateHeaders">Cabeçalhos separados</string>
+    <string name="OEAppearanceDividerStyle">Estilo do divisor</string>
+    <string name="OEAppearanceDividerHidden">Oculto</string>
+    <string name="OEAppearanceDividerLine">Linha</string>
+    <string name="OEAppearanceDividerSegments">Segmentos</string>
+    <string name="OEAppearanceGlassOutline">Contorno de vidro</string>
+    <string name="OEAppearanceGlassOutlineGlare">Brilho</string>
+    <string name="OEAppearanceGlassOutlineSolid">Sólido</string>
+    <string name="OEAppearanceGlassOutlineHidden">Oculto</string>
+    <string name="OEAppearanceGlassMessageMenu">Menu de mensagem de vidro</string>
+    <string name="OEAppearanceGlassMessageMenuInfo">Aplica-se ao menu e à barra de reações</string>
+    <string name="OEAppearanceGlassMessageMenuBlurOff">Os menus de vidro precisam do desfoque, que está desativado no momento.</string>
+    <string name="OEAppearancePowerSaverActive">A economia de energia está ativa abaixo de %1$d%% — os efeitos são salvos e pausados até recarregar.</string>
+    <string name="OEAppearancePowerSaverSettings">Economia de energia</string>
+    <string name="OEAppearanceIconPacks">Pacotes de ícones</string>
+    <string name="OEAppearancePillStack">Pill Stack</string>
+    <string name="OEAppearancePillStackInfo">Pílulas interativas na barra de pesquisa</string>
+    <string name="OEAppearanceNavigationSub">Barra inferior, menu lateral e gestos</string>
+    <string name="OEAppNavigation">Navegação do app</string>
+    <string name="OEGeneral">Geral</string>
+    <string name="OETabletMode">Modo tablet</string>
+    <string name="OETabletModeAuto">Automático</string>
+    <string name="OETabletModeOn">Ativado</string>
+    <string name="OETabletModeOff">Desativado</string>
+    <string name="OEBottomNavigationBarMode">Barra de navegação inferior</string>
+    <string name="OEBottomNavigationModeShow">Mostrar</string>
+    <string name="OEBottomNavigationModeHide">Ocultar</string>
+    <string name="OEBackAnimation">Animação de voltar</string>
+    <string name="OEBackAnimationClassic">Clássica</string>
+    <string name="OEBackAnimationSpring">Mola</string>
+    <string name="OEBackAnimationPredictive">Voltar preditivo</string>
+    <string name="OEBackAnimationSlide">Deslizar</string>
+    <string name="OEPredictiveBackIntensity">Intensidade do gesto</string>
+    <string name="OEPredictiveBackOff">Desativado</string>
+    <string name="OEPredictiveBackMax">Máx.</string>
+    <string name="OENavigationDrawerHeader">Menu lateral</string>
+    <string name="OENavigationDrawer">Menu de navegação lateral</string>
+    <string name="OENavigationDrawerImmersive">Animação imersiva</string>
+    <string name="OENavigationDrawerInfo">Substitui o menu superior direito por um menu lateral clássico deslizante.</string>
+    <string name="OEMainMenuItems">Itens do menu</string>
+    <string name="OEMainMenuItemsInfo">Toque para mostrar ou ocultar. Segure e arraste para reordenar.</string>
+    <string name="OEMainMenuHiddenItems">Itens ocultos do menu</string>
+    <string name="OEMainMenuAddDivider">Adicionar divisor</string>
+    <string name="OEMainMenuDivider">Divisor</string>
+    <string name="OEMainMenuRemoveSettingsInfo">As configurações não podem ser ocultadas enquanto a barra de navegação inferior estiver desativada.</string>
+    <string name="OEAppearanceNewLoadingStyle">Indicadores de carregamento</string>
+    <string name="OEAppearanceNewChatHeaderStyle">Cabeçalho da conversa</string>
+    <string name="OEAppearanceNewNavigationBarStyle">Barra de navegação</string>
+    <string name="OEAppearanceM3ListItems">Itens da lista</string>
+    <string name="OEAppearanceMd3QrScanner">Código QR e scanner</string>
+    <string name="OEAppearanceIosNavigationBarStyle">Barra de navegação</string>
+    <string name="OEAppearanceIosChatHeader">Cabeçalho da conversa</string>
+    <string name="OEAppearanceHideAi">Ocultar IA</string>
+    <string name="OEAppearanceHideAiEditor">Editor de IA</string>
+    <string name="OEAppearanceHideAiSummary">Resumo da mensagem</string>
+    <string name="OEAppearanceHideAiIv">Resumo do Instant View</string>
+    <string name="MonetStyleHeader">Paleta Monet</string>
+    <string name="MonetStyleTelemone">Telemone</string>
+    <string name="MonetStyleClassic">Clássica</string>
+    <string name="OEAppearanceTabCounterAll">Todas as conversas</string>
+    <string name="OEAppearanceTabCounterUnmuted">Exceto silenciadas</string>
+    <string name="OEAppearanceTabCounterOff">Desativado</string>
+    <string name="OEAppearanceHideSettingsSections">Ocultar seções das configurações</string>
+    <string name="OEBottomNavigationBar">Barra inferior</string>
+    <string name="OEProfileMusicDesign">Música do perfil</string>
+    <string name="OEProfileMusicUseOfficial">Estilo Telegram</string>
+    <string name="OEProfileMusicUseOfficialInfo">Mostrar a faixa abaixo do avatar, como no app oficial?</string>
+    <string name="OEProfileMusicUseCard">Cartão</string>
+    <string name="OEProfileMusicUseCardInfo">Mostrar a faixa como um cartão abaixo do cabeçalho do perfil?</string>
+    <string name="OEAppearanceHiding">Ocultar elementos</string>
+    <string name="OEAppearanceHidingInfo">Stories, botões, abas e recursos de IA</string>
+    <string name="OEAppearanceHidingInChats">Nas conversas</string>
+    <string name="OEAppearanceHidingAiPremium">IA e Premium</string>
+    <string name="OEKillApp">Fechar app</string>
+    <string name="OEStartupFolder">Pasta padrão</string>
+    <string name="OEStartupFolderFirst">Primeira pasta</string>
+    <string name="OEStartupFolderLast">Última aberta</string>
     <string name="OEStartupFolderOpen">Abrir ao iniciar</string>
     <string name="OEStartupFolderDontOpen">Não abrir ao iniciar</string>
     <string name="OEStartupFolderSet">O app abrirá **%1$s** ao iniciar</string>
     <string name="OEStartupFolderReset">O app abrirá a primeira pasta ao iniciar</string>
+    <string name="OEAppearancePinInSelection">Botão de fixar ao selecionar</string>
+    <string name="OEAppearancePinInSelectionInfo">Mostrar na barra superior em vez do menu ⋮</string>
 </resources>

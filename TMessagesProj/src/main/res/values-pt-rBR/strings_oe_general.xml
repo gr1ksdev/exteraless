@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="OEGeneralTitle">Geral</string>
+    <string name="OEGeneralOtherTitle">Outros</string>
+
+    <!-- Translate Messages -->
+    <string name="OEGeneralTranslateHeader">Traduzir mensagens</string>
+
+    <!-- App Navigation -->
+    <string name="OEBottomNavigationModeFloating">Flutuante</string>
+
+    <!-- General -->
+    <string name="OEGeneralSectionHeader">Interface e formatos</string>
+    <string name="OEGeneralDisableNumberRounding">Desativar arredondamento de números</string>
+    <string name="OEGeneralDisableNumberRoundingValue">1,23K → 1.234</string>
+    <string name="OEGeneralFormatTimeWithSeconds">Formatar hora com segundos</string>
+    <string name="OEGeneralFormatTimeWithSecondsValue">12:34 → 12:34:56</string>
+    <string name="OEGeneralRelativeLastSeen">Último acesso relativo</string>
+    <string name="OEGeneralInAppVibration">Vibração no app</string>
+    <string name="OEGeneralFilterZalgo">Filtrar \"Zalgo\"</string>
+    <string name="OEGeneralFilterZalgoInfo">Remove símbolos empilhados que quebram o layout do texto. Exemplo: %1$s</string>
+
+
+    <!-- Download Speed Boost -->
+    <string name="OEGeneralSpeedHeader">Aceleração de download</string>
+    <string name="OEGeneralBackupHeader">Backup</string>
+    <string name="OEGeneralSpeedOff">Desativado</string>
+    <string name="OEGeneralSpeedFast">Rápido</string>
+    <string name="OEGeneralSpeedUltra">Ultra</string>
+    <string name="OEGeneralUploadBoost">Aceleração de upload</string>
+    <string name="OEGeneralSpeedBoostInfo">O modo Ultra aumenta o consumo de bateria e de rede; a aceleração de upload pode usar mais dados.</string>
+
+    <!-- Storage -->
+    <string name="OEGeneralStorageHeader">Armazenamento</string>
+    <string name="OEGeneralSavePath">Pasta de salvamento</string>
+    <string name="OEGeneralSavePathDefault">Padrão</string>
+    <string name="OEGeneralSavePathHint">Nome da pasta</string>
+    <string name="OEGeneralSavePathAllowedChars">Letras, dígitos, espaços, . - _</string>
+    <string name="OEGeneralSavePathInfo">Pasta dentro de Downloads para os arquivos salvos.</string>
+    <string name="OEGeneralSavePathInfoFolder">Os arquivos são salvos em Downloads/%1$s.</string>
+
+    <!-- Profile -->
+    <string name="OEGeneralProfileHeader">Perfil</string>
+    <string name="OEGeneralHidePhone">Ocultar número de telefone</string>
+    <string name="OEGeneralShowIdAndDc">Mostrar ID e DC</string>
+
+    <!-- Archive -->
+    <string name="OEGeneralArchiveHeader">Lista de conversas e arquivo</string>
+    <string name="OEGeneralHideArchive">Ocultar pasta de arquivadas</string>
+    <string name="OEGeneralArchiveOnPull">Abrir arquivadas ao puxar para baixo</string>
+    <string name="OEGeneralDisableUnarchiveSwipe">Desativar gesto de \"desarquivar\"</string>
+
+    <!-- Google -->
+
+    <!-- Settings Management -->
+    <string name="OEGeneralExportEtgSettings">Exportar configurações</string>
+    <string name="OEGeneralImportEtgSettings">Importar configurações</string>
+    <string name="OEGeneralExportFormatFull">Todas as configurações (.json)</string>
+    <string name="OEGeneralExportFormatExtera">Formato exteraGram (.extera)</string>
+    <string name="OEGeneralImportEtgConfirm">%1$d configurações deste arquivo substituirão as atuais.</string>
+    <string name="OEGeneralImportEtgEmpty">Nenhuma configuração do exteraGram encontrada neste arquivo.</string>
+    <string name="OEGeneralImportEtgDone">Configurações importadas: %1$d</string>
+    <string name="OEGeneralResetSettings">Redefinir configurações</string>
+    <string name="OEGeneralResetSettingsInfo">Todas as configurações serão redefinidas para os valores padrão e o app será reiniciado.</string>
+    <string name="OEGeneralResetSettingsDone">As preferências do exteraless foram redefinidas.</string>
+    <string name="DeepLFormalityDefault">Tom: como vier</string>
+    <string name="DeepLFormalityInformal">Tom: informal</string>
+    <string name="DeepLFormalityFormal">Tom: formal</string>
+    <string name="OEGeneralNagramHeader">Extras</string>
+    <string name="OEGeneralNagramSettings">Configurações do NagramX</string>
+    <string name="OEGeneralAyuMoments">AyuMoments</string>
+    <string name="OEGeneralAyuMomentsDisableAll">Desativar todos os recursos do AyuMoments</string>
+    <string name="OELastActivityFormatted">última atividade %1$s</string>
+    <string name="OELastActivityDateFormatted">última atividade %1$s</string>
+    <string name="OEGeneralNotificationsHeader">Notificações e dispositivo</string>
+    <string name="OEGeneralPushStatus">Status do push</string>
+    <string name="OEGeneralPushStatusBlocked">bloqueado pelo sistema</string>
+    <string name="OEGeneralPushStatusNoToken">sem token</string>
+    <string name="OEGeneralPushStatusNotRegistered">não registrado</string>
+    <string name="OEGeneralPushStatusNothing">nada recebido</string>
+    <string name="OEGeneralBatteryOptimization">Otimização de bateria</string>
+    <string name="OEGeneralBatteryOptimizationOn">Restrita</string>
+    <string name="OEGeneralBatteryOptimizationOff">Sem restrições</string>
+    <string name="OEGeneralBatteryOptimizationUnavailable">As configurações de bateria não estão disponíveis neste dispositivo</string>
+    <string name="OEGeneralNotificationsInfo">Toque em Status do push para copiar o diagnóstico. Desative a otimização de bateria se as notificações estiverem atrasadas.</string>
+    <string name="OEGeneralGoogleHeader">Google</string>
+    <string name="OEGeneralCrashReports">Relatórios de falhas</string>
+    <string name="OEGeneralCrashReportsInfo">Enviar relatórios de falhas para o Firebase Crashlytics para ajudar a corrigir bugs.</string>
+    <string name="OEGeneralContentCapture">Compartilhar conteúdo da tela com o Android</string>
+    <string name="OEGeneralContentCaptureInfo">Para o Live Translate do Pixel e sugestões do sistema. Desativar melhora a rolagem.</string>
+    <string name="OEGeneralNoBlurMedia">Desativar desfoque de spoiler em mídias</string>
+    <string name="OEGeneralNoBlurMediaInfo">Também revela mídias sensíveis ocultas.</string>
+    <string name="OEGeneralMapsHeader">Mapas</string>
+    <string name="OEGeneralMapProvider">Provedor de mapas</string>
+    <string name="OEGeneralMapPreview">Prévias de localização</string>
+    <string name="OEGeneralMapDriftingFix">Corrigir desvio do mapa</string>
+    <string name="OEGeneralMapDriftingFixInfo">Para a China continental</string>
+    <string name="OECrashTitle">O exteraless travou</string>
+    <string name="OEGeneralNetworkHeader">Rede e armazenamento</string>
+    <string name="OEPrivacyFalseBottom">Fundo falso</string>
+    <string name="OEPrivacyFalseBottomShowIn">Mostrar em %1$s</string>
+    <string name="AskBeforeOpeningStory">Perguntar antes de abrir um story</string>
+    <string name="AskBeforeOpeningStoryInfo">Oferece ver em modo ghost, normalmente ou não ver.</string>
+    <string name="AskBeforeOpeningStoryTitle">Abrir story?</string>
+    <string name="AskBeforeOpeningStoryGhost">Ver em modo ghost</string>
+    <string name="AskBeforeOpeningStoryNormal">Ver</string>
+    <string name="GhostScheduledSend">Enviar como agendada</string>
+    <string name="GhostScheduledSendNotice">Enquanto seu status online estiver oculto, as mensagens são enviadas como agendadas 12 segundos depois, para você não aparecer online.</string>
+    <string name="CloudConfigIncludeApiKeys">Incluir chaves de API</string>
+    <string name="CloudConfigIncludeApiKeysDesc">Sincronizar chaves de IA e de tradução.</string>
+    <string name="OECloudTitle">Nuvem</string>
+    <string name="OECloudHeroTitle">Sincronização na nuvem</string>
+    <string name="OECloudHeroText">Sincronize as configurações do exteraless entre seus dispositivos pelo Telegram.</string>
+    <string name="OECloudStatus">Status</string>
+    <string name="OECloudLocal">Este dispositivo</string>
+    <string name="OECloudRemote">Nuvem</string>
+    <string name="OECloudChecking">verificando…</string>
+    <string name="OECloudActions">Ações</string>
+    <string name="OECloudUpload">Enviar para a nuvem</string>
+    <string name="OECloudUploading">Enviando…</string>
+    <string name="OECloudUploaded">Configurações enviadas para a nuvem</string>
+    <string name="OECloudRestore">Restaurar da nuvem</string>
+    <string name="OECloudRestoring">Restaurando…</string>
+    <string name="OECloudRestoreAction">Restaurar</string>
+    <string name="OECloudRestoreConfirm">As configurações atuais serão substituídas pela cópia da nuvem e o app será reiniciado.</string>
+    <string name="OECloudClear">Limpar nuvem</string>
+    <string name="OECloudClearing">Limpando…</string>
+    <string name="OECloudClearAction">Limpar</string>
+    <string name="OECloudClearConfirm">A cópia da nuvem será apagada. As configurações neste dispositivo ficam como estão.</string>
+    <string name="OECloudOptions">Opções</string>
+    <string name="OECloudAutoSync">Sincronização automática</string>
+    <string name="OEAyuSaveReadDate">Salvar data de leitura</string>
+    <string name="OEAyuGhostHeader">Ghost</string>
+    <string name="OEAyuSavingHeader">Salvamento</string>
+    <string name="OEAyuDeletedHeader">Mensagens apagadas na conversa</string>
+    <string name="OEAyuOtherHeader">Outros</string>
+    <string name="OEAyuDangerHeader">Zona de perigo</string>
+    <string name="OEAyuSaveReadDateInfo">Lembra quando suas mensagens foram lidas e ouvidas. Mostrado no menu da mensagem quando o Telegram não informa o horário.</string>
+    <string name="OEAyuPlayedTodayAt">ouvido às %s</string>
+    <string name="OEAyuPlayedYesterdayAt">ouvido ontem às %s</string>
+    <string name="OEAyuPlayedDateTimeAt">ouvido em %1$s às %2$s</string>
+    <string name="OEAyuForwardLoadingMedia">Carregando mídia</string>
+    <string name="OEAyuForwardLoadingCount">Arquivos: %1$d de %2$d</string>
+    <string name="OEAyuForwardLoadFailed">Não foi possível carregar a mídia para encaminhar</string>
+    <string name="OEUpdateInstall">Atualizar</string>
+    <string name="OEUpdateInstallSize">Atualizar (%1$s)</string>
+    <string name="OEUpdateLater">Depois</string>
+    <string name="OEUpdateSkip">Ignorar esta versão</string>
+    <string name="OEUpdateDownloading">Baixando atualização</string>
+    <string name="OEUpdateDownloadFailed">Não foi possível baixar a atualização</string>
+    <string name="OEUpdateCheckFailed">Não foi possível verificar atualizações</string>
+    <string name="OEUserLookupTitle">Iniciando o @usinfobot</string>
+    <string name="OEUserLookupStart">Encontrar um usuário pelo ID requer o **@usinfobot**. Ele só funciona depois de iniciado, então enviaremos /start para ele. Uma conversa com ele aparecerá na sua lista de conversas.</string>
+    <string name="OEUserLookupStartButton">Iniciar</string>
+    <string name="OEUserLookupNotFound">Usuário %1$d não encontrado</string>
+    <string name="OEUpdateTitle">Atualização disponível</string>
+    <string name="OEUpdateDownloadProgress">%1$s de %2$s</string>
+    <string name="OEAyuSaveInArchived">Salvar em conversas arquivadas</string>
+    <string name="OEAyuDatabaseExport">Exportar banco de dados</string>
+    <string name="OEAyuDatabaseImport">Importar banco de dados</string>
+    <string name="OEAyuDatabaseImportInfo">As mensagens apagadas e editadas deste arquivo serão adicionadas às já salvas. Exportações do exteraless e do AyuGram são compatíveis. Mídias de outro app podem estar indisponíveis.</string>
+    <string name="OEAyuDatabaseImportDone">Mensagens adicionadas: %1$d</string>
+    <string name="OEAyuDatabaseImportFailed">Não foi possível importar este arquivo</string>
+    <string name="OEAyuRegexReversed">Invertido</string>
+    <string name="OEAyuRegexReversedInfo">Ocultar mensagens que não correspondem à expressão</string>
+    <string name="OEUpdaterChecking">Verificando atualizações…</string>
+    <string name="OEUpdaterLatest">Você tem a versão mais recente</string>
+    <string name="OEUpdaterAvailable">A versão %1$s está disponível</string>
+    <string name="OEUpdaterFailedInfo">Verifique sua conexão e tente de novo</string>
+    <string name="OEUpdaterCheckedJustNow">Verificado agora mesmo</string>
+    <string name="OEUpdaterCheckedAt">Verificado %1$s</string>
+    <string name="OEUpdaterCheckAgain">Verificar de novo</string>
+    <string name="OEUpdaterChannel">Verificação automática</string>
+    <string name="OEUpdaterChannelOff">Desativada</string>
+    <string name="OEUpdaterChannelStable">Versões estáveis</string>
+    <string name="OEUpdaterChannelBeta">Beta</string>
+    <string name="OEUpdaterChannelOffInfo">As atualizações só são verificadas quando você toca no logo.</string>
+    <string name="OEUpdaterChannelStableInfo">Novas versões no GitHub são verificadas a cada 6 horas.</string>
+    <string name="OEUpdaterChannelBetaInfo">Também oferece pré-lançamentos do GitHub antes de virarem versões estáveis.</string>
+    <string name="OEUpdaterAllReleases">Todas as versões no GitHub</string>
+    <string name="OELiteFollowSystemSaver">Seguir a economia de bateria do sistema</string>
+    <string name="OELiteFollowSystemSaverInfo">A economia de energia é ativada junto com a economia de bateria do sistema.</string>
+    <string name="OEUnknownSettingsOption">Não há essa opção nas configurações do exteraless.</string>
+    <string name="OEQrNotFoundInImage">Nenhum código QR encontrado nesta imagem</string>
+    <string name="OEClearIncompleteDownloads">Limpar downloads incompletos</string>
+    <string name="OEClearIncompleteDownloadsTitle">Limpar downloads incompletos?</string>
+    <string name="OEClearIncompleteDownloadsMessage">Downloads ativos e pausados serão cancelados e os arquivos incompletos serão apagados.</string>
+</resources>

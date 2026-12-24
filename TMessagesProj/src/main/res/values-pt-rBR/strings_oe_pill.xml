@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pill Stack: порт подсистемы интерактивных «пилюль» из exteraGram -->
+    <string name="PillStackTitle">Pill Stack</string>
+    <string name="OEPillStackTitle">Pill Stack</string>
+    <string name="PillStackPillsSettingsInfo">Toque para mostrar ou ocultar. Arraste para reordenar.</string>
+    <string name="PillStackActivePills">Pílulas ativas</string>
+    <string name="PillStackHiddenPills">Pílulas ocultas</string>
+    <string name="PillStackInfiniteScrolling">Rolagem infinita</string>
+    <string name="PillStackListEmpty">Vazia</string>
+    <string name="PillStackReset">Redefinir para o padrão</string>
+    <string name="PillStackResetConfirm">Redefinir as pílulas e a ordem delas para o padrão?</string>
+    <string name="PillStackResetDone">Pílulas redefinidas para o padrão</string>
+
+    <string name="PillStackWeather">Clima</string>
+    <string name="PillStackWeatherCurrentLocation">Usar localização atual</string>
+    <string name="PillStackWeatherLocationNotSet">Não definido</string>
+
+    <string name="PillStackProxy">Proxy</string>
+    <string name="PillStackProxyPing">%1$d ms</string>
+
+    <string name="PillStackRam">RAM</string>
+    <string name="PillStackNetSpeed">Velocidade da internet</string>
+    <string name="PillStackDcPing">Ping do DC</string>
+    <string name="PillStackDcPingValue">%1$d ms</string>
+    <string name="PillStackGold">Ouro</string>
+
+    <string name="CryptoCurrencyAuto">Automático</string>
+    <string name="CryptoCurrencyAed">Dirham dos Emirados Árabes</string>
+    <string name="CryptoCurrencyByn">Rublo bielorrusso</string>
+    <string name="CryptoCurrencyCny">Yuan chinês</string>
+    <string name="CryptoCurrencyCzk">Coroa tcheca</string>
+    <string name="CryptoCurrencyEur">Euro</string>
+    <string name="CryptoCurrencyGbp">Libra esterlina</string>
+    <string name="CryptoCurrencyIls">Novo shekel israelense</string>
+    <string name="CryptoCurrencyInr">Rupia indiana</string>
+    <string name="CryptoCurrencyJpy">Iene japonês</string>
+    <string name="CryptoCurrencyKzt">Tenge cazaque</string>
+    <string name="CryptoCurrencyPln">Złoty polonês</string>
+    <string name="CryptoCurrencyRub">Rublo russo</string>
+    <string name="CryptoCurrencyTry">Lira turca</string>
+    <string name="CryptoCurrencyUah">Hryvnia ucraniana</string>
+    <string name="CryptoCurrencyUsd">Dólar americano</string>
+    <string name="PillStackWeatherLocationHeader">Localização</string>
+    <string name="PillStackWeatherSelectLocation">Selecionar no mapa</string>
+    <string name="PillStackWeatherSettingsInfo">O clima é atualizado a cada 15 minutos.</string>
+    <string name="PillStackWeatherPermissionGrant">Conceder permissão de localização</string>
+    <string name="PillStackWeatherPermissionInfo">O acesso à localização é necessário para o clima atual, ou escolha um lugar no mapa.</string>
+    <string name="PillStackWeatherServicesEnable">Ativar serviços de localização</string>
+    <string name="PillStackRateFrom">De</string>
+    <string name="PillStackRateTo">Para</string>
+    <string name="PillStackAddRate">Adicionar cotação</string>
+    <string name="PillStackRemoveRate">Remover cotação?</string>
+    <string name="PillStackLastSeen">Meu status</string>
+</resources>

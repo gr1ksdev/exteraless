@@ -1,0 +1,34 @@
+# Crowdin - exteraless (gr1ksdev/exteraless)
+# Escopo: somente os recursos adicionais do mod.
+# O padrao strings_*.xml pega strings_oe*.xml, strings_na.xml,
+# strings_nax.xml, strings_neko.xml e strings_bot_privacy.xml,
+# e NAO pega o strings.xml original do Telegram.
+preserve_hierarchy: true
+files:
+  - source: /TMessagesProj/src/main/res/values/strings_*.xml
+    translation: /TMessagesProj/src/main/res/values-%android_code%/%original_file_name%
+    # Nao exportar string sem traducao com o texto em ingles:
+    # o Android ja cai no values/ padrao quando a chave falta.
+    skip_untranslated_strings: true
+    languages_mapping:
+      android_code:
+        # Idiomas que ja tem traducao dos recursos adicionais no repo.
+        # O mapeamento preserva o nome das pastas values-* existentes,
+        # pra integracao importar o que ja existe em vez de duplicar pasta.
+        ar: ar
+        es-ES: es
+        pl-PL: pl-rPL
+        pt-BR: pt-rBR
+        ru-RU: ru-rRU
+        zh-CN: zh-rCN
+        # Idiomas dos strings_na/nax/neko, pra adicionar depois
+        # (conferir o limite de palavras do plano antes).
+        fa-IR: fa-rIR
+        id: in-rID
+        it-IT: it-rIT
+        ja-JP: ja-rJP
+        ko: ko
+        tr-TR: tr-rTR
+        uk-UA: uk-rUA
+        vi-VN: vi-rVN
+        zh-TW: zh-rTW

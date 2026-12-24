@@ -52,6 +52,7 @@ import app.exteraless.general.GeneralConfig;
 import app.exteraless.pillstack.PillStackConfig;
 import app.exteraless.pillstack.PillType;
 import app.exteraless.privacy.BotAccountRouter;
+import tw.nekomimi.nekogram.GhostAccountConfig;
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.config.ConfigItem;
 import tw.nekomimi.nekogram.filters.AyuFilter;
@@ -454,11 +455,23 @@ public class OpenExteraAyuMomentsActivity extends BaseNekoSettingsActivity {
             if (config.Bool()) {
                 config.setConfigBool(false);
             }
+            // Opcoes do ghost sao por conta: desliga em todas, nao so no padrao global.
+            if (config == NaConfig.INSTANCE.getAskBeforeOpeningStory()
+                    || config == NaConfig.INSTANCE.getGhostScheduledSend()) {
+                for (int account = 0; account < UserConfig.MAX_ACCOUNT_COUNT; account++) {
+                    if (UserConfig.getInstance(account).getClientUserId() != 0) {
+                        GhostAccountConfig.setBool(account, config, false);
+                    }
+                }
+            }
         }
         // Через toggle, а не setGhostMode: он же отправляет пакет онлайна,
         // без которого мы останемся невидимыми уже без своего ведома.
-        if (NekoConfig.isGhostModeActive()) {
-            NekoConfig.toggleGhostMode();
+        for (int account = 0; account < UserConfig.MAX_ACCOUNT_COUNT; account++) {
+            if (UserConfig.getInstance(account).getClientUserId() != 0
+                    && NekoConfig.isGhostModeActive(account)) {
+                NekoConfig.toggleGhostMode(account);
+            }
         }
         NotificationCenter.getInstance(currentAccount)
                 .postNotificationName(NotificationCenter.mainUserInfoChanged);

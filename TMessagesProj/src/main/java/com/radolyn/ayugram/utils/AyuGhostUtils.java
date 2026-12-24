@@ -18,6 +18,7 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import tw.nekomimi.nekogram.GhostAccountConfig;
 import tw.nekomimi.nekogram.NekoConfig;
 import xyz.nextalone.nagram.NaConfig;
 
@@ -26,7 +27,8 @@ public class AyuGhostUtils {
     private static final int OFFLINE_DELAY_MS = 1000;
     public static final int GHOST_SCHEDULE_DELAY = 12;
 
-    public static volatile boolean storyGhostSession;
+    /** Conta cuja sessao de story esta em modo ghost; -1 = nenhuma. */
+    public static volatile int storyGhostSessionAccount = -1;
 
     private static final Set<TLObject> bypassed = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
 
@@ -103,7 +105,7 @@ public class AyuGhostUtils {
                 }
                 if (internal) FileLog.d("GhostMode: Read-after-send request completed.");
                 // Go offline after sending
-                if (NekoConfig.sendOfflinePacketAfterOnline.Bool() && !internal) {
+                if (GhostAccountConfig.bool(currentAccount, NekoConfig.sendOfflinePacketAfterOnline) && !internal) {
                     Utilities.globalQueue.postRunnable(() -> performStatusRequest(currentAccount, true), OFFLINE_DELAY_MS);
                 }
             }
@@ -157,7 +159,7 @@ public class AyuGhostUtils {
                 }
                 if (internal) FileLog.d("GhostMode: Read-after-send request completed.");
                 // Go offline after sending
-                if (NekoConfig.sendOfflinePacketAfterOnline.Bool() && !internal) {
+                if (GhostAccountConfig.bool(currentAccount, NekoConfig.sendOfflinePacketAfterOnline) && !internal) {
                     Utilities.globalQueue.postRunnable(() -> performStatusRequest(currentAccount, true), OFFLINE_DELAY_MS);
                 }
             }
@@ -188,7 +190,7 @@ public class AyuGhostUtils {
         boolean typingExcluded = dialogId != null && AyuGhostPreferences.getGhostModeTypingExclusion(dialogId);
 
         // Block typing if disabled
-        if (!NekoConfig.sendUploadProgress.Bool() && (object instanceof TLRPC.TL_messages_setTyping || object instanceof TLRPC.TL_messages_setEncryptedTyping)) {
+        if (!GhostAccountConfig.bool(currentAccount, NekoConfig.sendUploadProgress) && (object instanceof TLRPC.TL_messages_setTyping || object instanceof TLRPC.TL_messages_setEncryptedTyping)) {
             if (!typingExcluded) {
                 FileLog.d("GhostMode: Blocking typing status request.");
                 return InterceptResult.Blocked(onCompleteOrig);
@@ -196,26 +198,26 @@ public class AyuGhostUtils {
         }
 
         // Block read receipts if disabled
-        if (!NekoConfig.sendReadMessagePackets.Bool() && object instanceof TLRPC.TL_messages_getMessagesViews views && views.increment) {
-            if (!AyuState.getAllowReadPacket() && !readExcluded) {
+        if (!GhostAccountConfig.bool(currentAccount, NekoConfig.sendReadMessagePackets) && object instanceof TLRPC.TL_messages_getMessagesViews views && views.increment) {
+            if (!AyuState.getAllowReadPacket(currentAccount) && !readExcluded) {
                 views.increment = false;
             }
-        } else if (!NekoConfig.sendReadMessagePackets.Bool() && (isReadMessageRequest(object))) {
-            if (!AyuState.getAllowReadPacket() && !readExcluded) {
+        } else if (!GhostAccountConfig.bool(currentAccount, NekoConfig.sendReadMessagePackets) && (isReadMessageRequest(object))) {
+            if (!AyuState.getAllowReadPacket(currentAccount) && !readExcluded) {
                 FileLog.d("GhostMode: Blocking read status request and sending fake response.");
                 sendFakeReadResponse(onCompleteOrig);
                 return InterceptResult.Blocked(onCompleteOrig);
             }
         }
-        if ((!NekoConfig.sendReadStoriesPackets.Bool() || storyGhostSession) && isReadStoriesRequest(object)) {
-            if (storyGhostSession || !readExcluded) {
+        if ((!GhostAccountConfig.bool(currentAccount, NekoConfig.sendReadStoriesPackets) || storyGhostSessionAccount == currentAccount) && isReadStoriesRequest(object)) {
+            if (storyGhostSessionAccount == currentAccount || !readExcluded) {
                 FileLog.d("GhostMode: Blocking story read request.");
                 return InterceptResult.Blocked(onCompleteOrig);
             }
         }
 
         // Force offline if online status sending disabled
-        if (!NekoConfig.sendOnlinePackets.Bool() && object instanceof TL_account.updateStatus updateStatus) {
+        if (!GhostAccountConfig.bool(currentAccount, NekoConfig.sendOnlinePackets) && object instanceof TL_account.updateStatus updateStatus) {
             FileLog.d("GhostMode: Forcing offline status in updateStatus request.");
             updateStatus.offline = true;
         }
@@ -232,7 +234,7 @@ public class AyuGhostUtils {
     }
 
     private static void handleReadAfterSend(int currentAccount, TLObject object) {
-        if (NekoConfig.markReadAfterSend.Bool() && !NekoConfig.sendReadMessagePackets.Bool() && isMessageSendRequest(object) && !isGhostScheduledSendRequest(object)) {
+        if (GhostAccountConfig.bool(currentAccount, NekoConfig.markReadAfterSend) && !GhostAccountConfig.bool(currentAccount, NekoConfig.sendReadMessagePackets) && isMessageSendRequest(object) && !isGhostScheduledSendRequest(currentAccount, object)) {
             TLRPC.InputPeer peer = extractPeerFromSendObject(object);
 
             if (peer != null) {
@@ -251,7 +253,7 @@ public class AyuGhostUtils {
     }
 
     private static RequestDelegate handleOfflineAfterSend(int currentAccount, TLObject object, RequestDelegate onCompleteOrig) {
-        if (NekoConfig.sendOfflinePacketAfterOnline.Bool() && isOnlineRequest(object)) {
+        if (GhostAccountConfig.bool(currentAccount, NekoConfig.sendOfflinePacketAfterOnline) && isOnlineRequest(object)) {
             TLRPC.InputPeer peer = extractPeerFromSendObject(object);
             if (peer != null && AyuGhostPreferences.getGhostModeTypingExclusion(getDialogId(peer))) {
                 return onCompleteOrig;
@@ -388,12 +390,14 @@ public class AyuGhostUtils {
         }
     }
 
-    private static boolean isGhostScheduledSendRequest(TLObject object) {
-        return NaConfig.INSTANCE.getGhostScheduledSend().Bool() && !NekoConfig.sendOnlinePackets.Bool() && getScheduleDate(object) != 0;
+    private static boolean isGhostScheduledSendRequest(int currentAccount, TLObject object) {
+        return GhostAccountConfig.bool(currentAccount, NaConfig.INSTANCE.getGhostScheduledSend())
+                && !GhostAccountConfig.bool(currentAccount, NekoConfig.sendOnlinePackets)
+                && getScheduleDate(object) != 0;
     }
 
     private static void refreshGhostScheduleDate(int currentAccount, TLObject object) {
-        if (!isGhostScheduledSendRequest(object)) {
+        if (!isGhostScheduledSendRequest(currentAccount, object)) {
             return;
         }
         int minDate = ConnectionsManager.getInstance(currentAccount).getCurrentTime() + GHOST_SCHEDULE_DELAY;

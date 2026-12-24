@@ -389,7 +389,7 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
                         chosen[0] = true;
                         if (which == 0) {
                             ownsStoryGhostSession = true;
-                            com.radolyn.ayugram.utils.AyuGhostUtils.storyGhostSession = true;
+                            com.radolyn.ayugram.utils.AyuGhostUtils.storyGhostSessionAccount = account;
                         }
                         storyAskPassed = true;
                         try {
@@ -2720,7 +2720,7 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
     private boolean shouldAskBeforeOpening(int account, TL_stories.StoryItem storyItem, ArrayList<Long> peerIds, int position) {
-        if (!xyz.nextalone.nagram.NaConfig.INSTANCE.getAskBeforeOpeningStory().Bool() || !NekoConfig.sendReadStoriesPackets.Bool()) {
+        if (!tw.nekomimi.nekogram.GhostAccountConfig.bool(account, xyz.nextalone.nagram.NaConfig.INSTANCE.getAskBeforeOpeningStory()) || !tw.nekomimi.nekogram.GhostAccountConfig.bool(account, NekoConfig.sendReadStoriesPackets)) {
             return false;
         }
         long dialogId = 0;
@@ -2735,7 +2735,7 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
     private void releaseStoryGhostSession() {
         if (ownsStoryGhostSession) {
             ownsStoryGhostSession = false;
-            com.radolyn.ayugram.utils.AyuGhostUtils.storyGhostSession = false;
+            com.radolyn.ayugram.utils.AyuGhostUtils.storyGhostSessionAccount = -1;
         }
     }
 

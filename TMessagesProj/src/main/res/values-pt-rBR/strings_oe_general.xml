@@ -99,6 +99,7 @@
     <string name="OEGeneralNetworkHeader">Rede e armazenamento</string>
     <string name="OEPrivacyFalseBottom">Fundo falso</string>
     <string name="OEPrivacyFalseBottomShowIn">Mostrar em %1$s</string>
+    <string name="GhostAccountHeader">Conta</string>
     <string name="AskBeforeOpeningStory">Perguntar antes de abrir um story</string>
     <string name="AskBeforeOpeningStoryInfo">Oferece ver em modo ghost, normalmente ou não ver.</string>
     <string name="AskBeforeOpeningStoryTitle">Abrir story?</string>

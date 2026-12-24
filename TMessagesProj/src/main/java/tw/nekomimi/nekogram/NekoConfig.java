@@ -18,6 +18,7 @@ import com.radolyn.ayugram.utils.AyuGhostUtils;
 
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
+import org.telegram.messenger.UserConfig;
 
 import java.io.ByteArrayInputStream;
 import java.io.ObjectInputStream;
@@ -313,12 +314,18 @@ public class NekoConfig {
     }
 
     // --- Ghost Mode ---
+    // A configuracao e por conta (GhostAccountConfig); sem conta informada,
+    // vale a conta selecionada, como drawer, pill e atalho esperam.
     public static boolean isGhostModeActive() {
+        return isGhostModeActive(UserConfig.selectedAccount);
+    }
+
+    public static boolean isGhostModeActive(int account) {
         for (Pair<ConfigItem, ConfigItem> pair : ghostToggleItems) {
             ConfigItem item = pair.first;
             ConfigItem lockedItem = pair.second;
-            if (!lockedItem.Bool()) {
-                boolean currentValue = item.Bool();
+            if (!GhostAccountConfig.bool(account, lockedItem)) {
+                boolean currentValue = GhostAccountConfig.bool(account, item);
                 boolean isGhostState = (item == sendOfflinePacketAfterOnline) == currentValue;
 
                 if (!isGhostState) {
@@ -330,22 +337,32 @@ public class NekoConfig {
     }
 
     public static void setGhostMode(boolean enabled) {
+        setGhostMode(UserConfig.selectedAccount, enabled);
+    }
+
+    public static void setGhostMode(int account, boolean enabled) {
         for (Pair<ConfigItem, ConfigItem> pair : ghostToggleItems) {
             ConfigItem item = pair.first;
             ConfigItem lockedItem = pair.second;
-            if (!lockedItem.Bool()) {
+            if (!GhostAccountConfig.bool(account, lockedItem)) {
                 boolean targetValue = (item == sendOfflinePacketAfterOnline) == enabled;
-                item.setConfigBool(targetValue);
+                GhostAccountConfig.setBool(account, item, targetValue);
             }
         }
     }
 
     public static void toggleGhostMode() {
-        boolean newState = !isGhostModeActive();
-        setGhostMode(newState);
+        toggleGhostMode(UserConfig.selectedAccount);
+    }
 
-        boolean sendOnlineNow = !newState && !sendOfflinePacketAfterOnlineLocked.Bool() && sendOfflinePacketAfterOnline.Bool();
-        AyuGhostUtils.performStatusRequest(sendOnlineNow);
+    public static void toggleGhostMode(int account) {
+        boolean newState = !isGhostModeActive(account);
+        setGhostMode(account, newState);
+
+        boolean sendOnlineNow = !newState
+                && !GhostAccountConfig.bool(account, sendOfflinePacketAfterOnlineLocked)
+                && GhostAccountConfig.bool(account, sendOfflinePacketAfterOnline);
+        AyuGhostUtils.performStatusRequest(account, sendOnlineNow);
     }
 
     private static final List<Pair<ConfigItem, ConfigItem>> ghostToggleItems = Arrays.asList(

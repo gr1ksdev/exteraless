@@ -136,6 +136,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 import tw.nekomimi.nekogram.utils.StringUtils;
+import tw.nekomimi.nekogram.GhostAccountConfig;
 import tw.nekomimi.nekogram.NekoConfig;
 import xyz.nextalone.nagram.NaConfig;
 
@@ -3969,9 +3970,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
     private void markReadOnInteraction(int messageId, TLRPC.InputPeer peer) {
         // --- Ghost Mode ---
-        if (messageId != 0 && NekoConfig.markReadAfterSend.Bool() && !NekoConfig.sendReadMessagePackets.Bool()) {
+        if (messageId != 0 && GhostAccountConfig.bool(currentAccount, NekoConfig.markReadAfterSend) && !GhostAccountConfig.bool(currentAccount, NekoConfig.sendReadMessagePackets)) {
             if (!AyuGhostPreferences.getGhostModeReadExclusion(AyuGhostUtils.getDialogId(peer))) {
-                AyuGhostUtils.markReadOnServer(messageId, peer, false);
+                AyuGhostUtils.markReadOnServer(currentAccount, messageId, peer, false);
             }
         }
         // --- Ghost Mode ---
@@ -4525,7 +4526,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     private boolean shouldGhostSchedule(long peer) {
-        if (!NaConfig.INSTANCE.getGhostScheduledSend().Bool() || NekoConfig.sendOnlinePackets.Bool()) {
+        if (!GhostAccountConfig.bool(currentAccount, NaConfig.INSTANCE.getGhostScheduledSend()) || GhostAccountConfig.bool(currentAccount, NekoConfig.sendOnlinePackets)) {
             return false;
         }
         return peer != 0 && !DialogObject.isEncryptedDialog(peer);

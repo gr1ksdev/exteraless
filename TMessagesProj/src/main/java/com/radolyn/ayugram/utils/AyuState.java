@@ -16,6 +16,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import tw.nekomimi.nekogram.GhostAccountConfig;
 import tw.nekomimi.nekogram.NekoConfig;
 
 public class AyuState {
@@ -32,8 +33,8 @@ public class AyuState {
         allowReadPacket.resetAfter = resetAfter;
     }
 
-    public static boolean getAllowReadPacket() {
-        return NekoConfig.sendReadMessagePackets.Bool() || allowReadPacket.process();
+    public static boolean getAllowReadPacket(int account) {
+        return GhostAccountConfig.bool(account, NekoConfig.sendReadMessagePackets) || allowReadPacket.process();
     }
 
     public static void setHideSelection(boolean val, int resetAfter) {

@@ -22,16 +22,26 @@ import org.telegram.ui.Cells.TextCheckCell2;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
 import org.telegram.ui.Components.BulletinFactory;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
+import tw.nekomimi.nekogram.GhostAccountConfig;
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.config.ConfigItem;
+import tw.nekomimi.nekogram.ui.cells.AccountCell;
 import tw.nekomimi.nekogram.ui.cells.HeaderCell;
 import xyz.nextalone.nagram.NaConfig;
 
 public class GhostModeActivity extends BaseNekoSettingsActivity {
+
+    /** Conta cuja configuracao esta sendo editada no selecionador. */
+    private int editingAccount = UserConfig.selectedAccount;
+    private final ArrayList<Integer> accounts = new ArrayList<>();
+    private int accountHeaderRow;
+    private int accountRowsStart;
+    private int accountRowsEnd;
 
     private int ghostEssentialsHeaderRow;
     private int ghostModeToggleRow;
@@ -66,6 +76,30 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
     protected void updateRows() {
         super.updateRows();
 
+        accounts.clear();
+        for (int account = 0; account < UserConfig.MAX_ACCOUNT_COUNT; account++) {
+            if (UserConfig.getInstance(account).getClientUserId() != 0
+                    && UserConfig.getInstance(account).getCurrentUser() != null) {
+                accounts.add(account);
+            }
+        }
+        if (!accounts.contains(editingAccount)) {
+            editingAccount = accounts.contains(UserConfig.selectedAccount)
+                    ? UserConfig.selectedAccount
+                    : (accounts.isEmpty() ? UserConfig.selectedAccount : accounts.get(0));
+        }
+        // Selecionador de contas, como no AyuGram: so aparece com mais de uma conta.
+        if (accounts.size() > 1) {
+            accountHeaderRow = addRow();
+            accountRowsStart = rowCount;
+            for (int account : accounts) {
+                addRow();
+            }
+            accountRowsEnd = rowCount;
+        } else {
+            accountHeaderRow = accountRowsStart = accountRowsEnd = -1;
+        }
+
         ghostEssentialsHeaderRow = addRow("ghostEssentialsHeader");
         ghostModeToggleRow = addRow("GhostMode");
         if (ghostModeMenuExpanded) {
@@ -99,12 +133,8 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
     @Override
     public boolean onFragmentCreate() {
         super.onFragmentCreate();
-        // "Ler ao interagir" e "Enviar como agendado" nunca ficam ligados
-        // juntos. Quem ja tinha os dois salvos fica com o agendado, que e o
-        // comportamento que o AyuGhostUtils ja aplicava na pratica.
-        if (NekoConfig.markReadAfterSend.Bool() && NaConfig.INSTANCE.getGhostScheduledSend().Bool()) {
-            NekoConfig.markReadAfterSend.setConfigBool(false);
-            AyuState.setAllowReadPacket(false, -1);
+        for (int account : accounts) {
+            normalizeExclusive(account);
         }
         return true;
     }
@@ -114,8 +144,21 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
         super.onFragmentDestroy();
     }
 
+    /**
+     * "Ler ao interagir" e "Enviar como agendado" nunca ficam ligados juntos,
+     * em nenhuma conta. Quem ja tinha os dois salvos fica com o agendado, que
+     * e o comportamento que o AyuGhostUtils ja aplicava na pratica.
+     */
+    private void normalizeExclusive(int account) {
+        if (GhostAccountConfig.bool(account, NekoConfig.markReadAfterSend)
+                && GhostAccountConfig.bool(account, NaConfig.INSTANCE.getGhostScheduledSend())) {
+            GhostAccountConfig.setBool(account, NekoConfig.markReadAfterSend, false);
+            AyuState.setAllowReadPacket(false, -1);
+        }
+    }
+
     private void updateGhostViews() {
-        var isActive = NekoConfig.isGhostModeActive();
+        var isActive = NekoConfig.isGhostModeActive(editingAccount);
 
         listAdapter.notifyItemChanged(ghostModeToggleRow, PARTIAL);
         if (sendReadMessagePacketsRow >= 0) {
@@ -132,7 +175,11 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
 
     @Override
     protected void onItemClick(View view, int position, float x, float y) {
-        if (position == ghostModeToggleRow) {
+        if (accountRowsStart >= 0 && position >= accountRowsStart && position < accountRowsEnd) {
+            editingAccount = accounts.get(position - accountRowsStart);
+            normalizeExclusive(editingAccount);
+            listAdapter.notifyDataSetChanged();
+        } else if (position == ghostModeToggleRow) {
             ghostModeMenuExpanded ^= true;
             updateRows();
             listAdapter.notifyItemChanged(ghostModeToggleRow, PARTIAL);
@@ -143,49 +190,51 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
             }
         } else if (position == sendReadMessagePacketsRow) {
             if (!view.isEnabled()) return;
-            NekoConfig.sendReadMessagePackets.toggleConfigBool();
-            ((CheckBoxCell) view).setChecked(NekoConfig.sendReadMessagePackets.Bool(), true);
+            GhostAccountConfig.toggle(editingAccount, NekoConfig.sendReadMessagePackets);
+            ((CheckBoxCell) view).setChecked(GhostAccountConfig.bool(editingAccount, NekoConfig.sendReadMessagePackets), true);
             AyuState.setAllowReadPacket(false, -1);
             updateGhostViews();
         } else if (position == sendReadStoriesPacketsRow) {
             if (!view.isEnabled()) return;
-            NekoConfig.sendReadStoriesPackets.toggleConfigBool();
-            ((CheckBoxCell) view).setChecked(NekoConfig.sendReadStoriesPackets.Bool(), true);
+            GhostAccountConfig.toggle(editingAccount, NekoConfig.sendReadStoriesPackets);
+            ((CheckBoxCell) view).setChecked(GhostAccountConfig.bool(editingAccount, NekoConfig.sendReadStoriesPackets), true);
             updateGhostViews();
         } else if (position == sendOnlinePacketsRow) {
             if (!view.isEnabled()) return;
-            NekoConfig.sendOnlinePackets.toggleConfigBool();
-            ((CheckBoxCell) view).setChecked(NekoConfig.sendOnlinePackets.Bool(), true);
+            GhostAccountConfig.toggle(editingAccount, NekoConfig.sendOnlinePackets);
+            ((CheckBoxCell) view).setChecked(GhostAccountConfig.bool(editingAccount, NekoConfig.sendOnlinePackets), true);
             updateGhostViews();
         } else if (position == sendUploadProgressRow) {
             if (!view.isEnabled()) return;
-            NekoConfig.sendUploadProgress.toggleConfigBool();
-            ((CheckBoxCell) view).setChecked(NekoConfig.sendUploadProgress.Bool(), true);
+            GhostAccountConfig.toggle(editingAccount, NekoConfig.sendUploadProgress);
+            ((CheckBoxCell) view).setChecked(GhostAccountConfig.bool(editingAccount, NekoConfig.sendUploadProgress), true);
             updateGhostViews();
         } else if (position == sendOfflinePacketAfterOnlineRow) {
             if (!view.isEnabled()) return;
-            NekoConfig.sendOfflinePacketAfterOnline.toggleConfigBool();
-            ((CheckBoxCell) view).setChecked(NekoConfig.sendOfflinePacketAfterOnline.Bool(), true);
+            GhostAccountConfig.toggle(editingAccount, NekoConfig.sendOfflinePacketAfterOnline);
+            ((CheckBoxCell) view).setChecked(GhostAccountConfig.bool(editingAccount, NekoConfig.sendOfflinePacketAfterOnline), true);
             updateGhostViews();
         } else if (position == askBeforeOpeningStoryRow) {
-            NaConfig.INSTANCE.getAskBeforeOpeningStory().toggleConfigBool();
-            ((TextCheckCell) view).setChecked(NaConfig.INSTANCE.getAskBeforeOpeningStory().Bool());
+            GhostAccountConfig.toggle(editingAccount, NaConfig.INSTANCE.getAskBeforeOpeningStory());
+            ((TextCheckCell) view).setChecked(GhostAccountConfig.bool(editingAccount, NaConfig.INSTANCE.getAskBeforeOpeningStory()));
         } else if (position == markReadAfterSendRow) {
-            NekoConfig.markReadAfterSend.toggleConfigBool();
-            ((TextCheckCell) view).setChecked(NekoConfig.markReadAfterSend.Bool());
+            GhostAccountConfig.toggle(editingAccount, NekoConfig.markReadAfterSend);
+            ((TextCheckCell) view).setChecked(GhostAccountConfig.bool(editingAccount, NekoConfig.markReadAfterSend));
             AyuState.setAllowReadPacket(false, -1);
-            if (NekoConfig.markReadAfterSend.Bool() && NaConfig.INSTANCE.getGhostScheduledSend().Bool()) {
-                NaConfig.INSTANCE.getGhostScheduledSend().setConfigBool(false);
+            if (GhostAccountConfig.bool(editingAccount, NekoConfig.markReadAfterSend)
+                    && GhostAccountConfig.bool(editingAccount, NaConfig.INSTANCE.getGhostScheduledSend())) {
+                GhostAccountConfig.setBool(editingAccount, NaConfig.INSTANCE.getGhostScheduledSend(), false);
                 listAdapter.notifyItemChanged(scheduledSendRow, PARTIAL);
             }
         } else if (position == sendWithoutSoundRow) {
             NaConfig.INSTANCE.getSilentMessageByDefault().toggleConfigBool();
             ((TextCheckCell) view).setChecked(NaConfig.INSTANCE.getSilentMessageByDefault().Bool());
         } else if (position == scheduledSendRow) {
-            NaConfig.INSTANCE.getGhostScheduledSend().toggleConfigBool();
-            ((TextCheckCell) view).setChecked(NaConfig.INSTANCE.getGhostScheduledSend().Bool());
-            if (NaConfig.INSTANCE.getGhostScheduledSend().Bool() && NekoConfig.markReadAfterSend.Bool()) {
-                NekoConfig.markReadAfterSend.setConfigBool(false);
+            GhostAccountConfig.toggle(editingAccount, NaConfig.INSTANCE.getGhostScheduledSend());
+            ((TextCheckCell) view).setChecked(GhostAccountConfig.bool(editingAccount, NaConfig.INSTANCE.getGhostScheduledSend()));
+            if (GhostAccountConfig.bool(editingAccount, NaConfig.INSTANCE.getGhostScheduledSend())
+                    && GhostAccountConfig.bool(editingAccount, NekoConfig.markReadAfterSend)) {
+                GhostAccountConfig.setBool(editingAccount, NekoConfig.markReadAfterSend, false);
                 AyuState.setAllowReadPacket(false, -1);
                 listAdapter.notifyItemChanged(markReadAfterSendRow, PARTIAL);
             }
@@ -223,12 +272,12 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
         }
 
         if (lockedItem != null && targetItem != null) {
-            boolean currentLocked = lockedItem.Bool();
+            boolean currentLocked = GhostAccountConfig.bool(editingAccount, lockedItem);
             if (!currentLocked && getGhostModeLockedCount() >= 4) {
                 AndroidUtilities.shakeViewSpring(view, -4);
                 return true;
             }
-            lockedItem.setConfigBool(!currentLocked);
+            GhostAccountConfig.setBool(editingAccount, lockedItem, !currentLocked);
             view.setEnabled(currentLocked);
             listAdapter.notifyItemChanged(ghostModeToggleRow, PARTIAL);
             return true;
@@ -268,21 +317,21 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
 
     private int getGhostModeSelectedCount() {
         int count = 0;
-        if (!NekoConfig.sendReadMessagePackets.Bool()) count++;
-        if (!NekoConfig.sendReadStoriesPackets.Bool()) count++;
-        if (!NekoConfig.sendOnlinePackets.Bool()) count++;
-        if (!NekoConfig.sendUploadProgress.Bool()) count++;
-        if (NekoConfig.sendOfflinePacketAfterOnline.Bool()) count++;
+        if (!GhostAccountConfig.bool(editingAccount, NekoConfig.sendReadMessagePackets)) count++;
+        if (!GhostAccountConfig.bool(editingAccount, NekoConfig.sendReadStoriesPackets)) count++;
+        if (!GhostAccountConfig.bool(editingAccount, NekoConfig.sendOnlinePackets)) count++;
+        if (!GhostAccountConfig.bool(editingAccount, NekoConfig.sendUploadProgress)) count++;
+        if (GhostAccountConfig.bool(editingAccount, NekoConfig.sendOfflinePacketAfterOnline)) count++;
         return count;
     }
 
     private int getGhostModeLockedCount() {
         int count = 0;
-        if (NekoConfig.sendReadMessagePacketsLocked.Bool()) count++;
-        if (NekoConfig.sendReadStoriesPacketsLocked.Bool()) count++;
-        if (NekoConfig.sendOnlinePacketsLocked.Bool()) count++;
-        if (NekoConfig.sendUploadProgressLocked.Bool()) count++;
-        if (NekoConfig.sendOfflinePacketAfterOnlineLocked.Bool()) count++;
+        if (GhostAccountConfig.bool(editingAccount, NekoConfig.sendReadMessagePacketsLocked)) count++;
+        if (GhostAccountConfig.bool(editingAccount, NekoConfig.sendReadStoriesPacketsLocked)) count++;
+        if (GhostAccountConfig.bool(editingAccount, NekoConfig.sendOnlinePacketsLocked)) count++;
+        if (GhostAccountConfig.bool(editingAccount, NekoConfig.sendUploadProgressLocked)) count++;
+        if (GhostAccountConfig.bool(editingAccount, NekoConfig.sendOfflinePacketAfterOnlineLocked)) count++;
         return count;
     }
 
@@ -298,12 +347,17 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
             if (type == TYPE_CHECKBOX2) {
                 return holder.itemView.isEnabled();
             }
-            return type == TYPE_CHECK || type == TYPE_CHECK2;
+            return type == TYPE_CHECK || type == TYPE_CHECK2 || type == TYPE_ACCOUNT;
         }
 
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position, boolean payload) {
             switch (holder.getItemViewType()) {
+                case TYPE_ACCOUNT:
+                    AccountCell accountCell = (AccountCell) holder.itemView;
+                    int account = accounts.get(position - accountRowsStart);
+                    accountCell.setAccount(account, account == editingAccount, position + 1 != accountRowsEnd);
+                    break;
                 case TYPE_SHADOW:
                     holder.itemView.setBackground(Theme.getThemedDrawable(mContext,
                             position == bottomDividerRow ? R.drawable.greydivider_bottom : R.drawable.greydivider,
@@ -316,13 +370,13 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
                         textCheckCell.setTextAndValueAndCheck(
                                 getString(R.string.AskBeforeOpeningStory),
                                 getString(R.string.AskBeforeOpeningStoryInfo),
-                                NaConfig.INSTANCE.getAskBeforeOpeningStory().Bool(), true, true);
+                                GhostAccountConfig.bool(editingAccount, NaConfig.INSTANCE.getAskBeforeOpeningStory()), true, true);
                     } else if (position == markReadAfterSendRow) {
-                        textCheckCell.setTextAndCheck(getString(R.string.MarkReadAfterSend), NekoConfig.markReadAfterSend.Bool(), false);
+                        textCheckCell.setTextAndCheck(getString(R.string.MarkReadAfterSend), GhostAccountConfig.bool(editingAccount, NekoConfig.markReadAfterSend), false);
                     } else if (position == sendWithoutSoundRow) {
                         textCheckCell.setTextAndCheck(getString(R.string.SilentMessageByDefault), NaConfig.INSTANCE.getSilentMessageByDefault().Bool(), false);
                     } else if (position == scheduledSendRow) {
-                        textCheckCell.setTextAndCheck(getString(R.string.GhostScheduledSend), NaConfig.INSTANCE.getGhostScheduledSend().Bool(), false);
+                        textCheckCell.setTextAndCheck(getString(R.string.GhostScheduledSend), GhostAccountConfig.bool(editingAccount, NaConfig.INSTANCE.getGhostScheduledSend()), false);
                     } else if (position == showGhostInDrawerRow) {
                         textCheckCell.setTextAndCheck(getString(R.string.GhostModeInDrawer), NekoConfig.showGhostInDrawer.Bool(), true);
                     } else if (position == showGhostModeStatusRow) {
@@ -331,7 +385,9 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
                     break;
                 case TYPE_HEADER:
                     HeaderCell headerCell = (HeaderCell) holder.itemView;
-                    if (position == ghostEssentialsHeaderRow) {
+                    if (position == accountHeaderRow) {
+                        headerCell.setText(getString(R.string.GhostAccountHeader));
+                    } else if (position == ghostEssentialsHeaderRow) {
                         headerCell.setText(getString(R.string.GhostEssentialsHeader));
                     } else if (position == interfaceHeaderRow) {
                         headerCell.setText(getString(R.string.OEGhostInterfaceHeader));
@@ -352,11 +408,11 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
                     TextCheckCell2 checkCell = (TextCheckCell2) holder.itemView;
                     if (position == ghostModeToggleRow) {
                         int selectedCount = getGhostModeSelectedCount();
-                        boolean isActive = NekoConfig.isGhostModeActive();
+                        boolean isActive = NekoConfig.isGhostModeActive(editingAccount);
                         checkCell.setTextAndCheck(getString(R.string.GhostMode), isActive, true, true);
                         checkCell.setCollapseArrow(String.format(Locale.US, "%d/5", selectedCount), !ghostModeMenuExpanded, () -> {
-                            NekoConfig.toggleGhostMode();
-                            String msg = NekoConfig.isGhostModeActive()
+                            NekoConfig.toggleGhostMode(editingAccount);
+                            String msg = NekoConfig.isGhostModeActive(editingAccount)
                                     ? getString(R.string.GhostModeEnabled)
                                     : getString(R.string.GhostModeDisabled);
                             BulletinFactory.of(getLastFragment()).createSuccessBulletin(msg).show();
@@ -376,32 +432,32 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
                     if (position == sendReadMessagePacketsRow) {
                         item = NekoConfig.sendReadMessagePackets;
                         lockedItem = NekoConfig.sendReadMessagePacketsLocked;
-                        checkValue = !item.Bool();
+                        checkValue = !GhostAccountConfig.bool(editingAccount, item);
                         title = getString(R.string.DontSendReadMessagePackets);
                     } else if (position == sendReadStoriesPacketsRow) {
                         item = NekoConfig.sendReadStoriesPackets;
                         lockedItem = NekoConfig.sendReadStoriesPacketsLocked;
-                        checkValue = !item.Bool();
+                        checkValue = !GhostAccountConfig.bool(editingAccount, item);
                         title = getString(R.string.DontReadStoriesPackets);
                     } else if (position == sendOnlinePacketsRow) {
                         item = NekoConfig.sendOnlinePackets;
                         lockedItem = NekoConfig.sendOnlinePacketsLocked;
-                        checkValue = !item.Bool();
+                        checkValue = !GhostAccountConfig.bool(editingAccount, item);
                         title = getString(R.string.DontSendOnlinePackets);
                     } else if (position == sendUploadProgressRow) {
                         item = NekoConfig.sendUploadProgress;
                         lockedItem = NekoConfig.sendUploadProgressLocked;
-                        checkValue = !item.Bool();
+                        checkValue = !GhostAccountConfig.bool(editingAccount, item);
                         title = getString(R.string.DontSendUploadProgress);
                     } else if (position == sendOfflinePacketAfterOnlineRow) {
                         item = NekoConfig.sendOfflinePacketAfterOnline;
                         lockedItem = NekoConfig.sendOfflinePacketAfterOnlineLocked;
-                        checkValue = item.Bool();
+                        checkValue = GhostAccountConfig.bool(editingAccount, item);
                         title = getString(R.string.SendOfflinePacketAfterOnline);
                     }
 
                     if (item != null && lockedItem != null) {
-                        boolean isLocked = lockedItem.Bool();
+                        boolean isLocked = GhostAccountConfig.bool(editingAccount, lockedItem);
                         checkBoxCell.setText(title, "", checkValue, position != sendOfflinePacketAfterOnlineRow, true);
                         checkBoxCell.setEnabled(!isLocked);
                     }
@@ -412,8 +468,10 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
 
         @Override
         public int getItemViewType(int position) {
-            if (position == ghostEssentialsHeaderRow || position == interfaceHeaderRow) {
+            if (position == accountHeaderRow || position == ghostEssentialsHeaderRow || position == interfaceHeaderRow) {
                 return TYPE_HEADER;
+            } else if (accountRowsStart >= 0 && position >= accountRowsStart && position < accountRowsEnd) {
+                return TYPE_ACCOUNT;
             } else if (position == sendWithoutSoundNoticeRow || position == bottomDividerRow) {
                 return TYPE_SHADOW;
             } else if (position == ghostModeNoticeRow || position == markReadAfterSendNoticeRow || position == scheduledSendNoticeRow) {

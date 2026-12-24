@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="OEBotPrivacyEnabled">Usar conta selecionada para bots</string>
+    <string name="OEBotPrivacyAccount">Conta de privacidade para bots</string>
+    <string name="OEBotPrivacySelect">Selecionar conta</string>
+    <string name="OEBotPrivacyChoose">Escolha a conta para este bot. As conversas existentes mantêm as contas originais.</string>
+    <string name="OEBotPrivacyInfo">Somente novos chats privados com bots. Chats existentes, grupos e bots inline mantêm a conta.</string>
+    <string name="OEBotPrivacyUnavailable">A conta selecionada está indisponível. Escolha outra ou desative esta opção. Nenhuma mensagem foi enviada.</string>
+    <string name="OEBotPrivacyFailed">Não foi possível escolher uma conta para este bot. Reabra o chat e tente de novo.</string>
+    <string name="OEBotPrivacyOpened">Aberto usando %1$s</string>
+    <string name="OEBotPrivacyReady">Conta conferida. Toque em Enviar de novo para enviar sua mensagem.</string>
+    <string name="OEBotPrivacyAlwaysAsk">Sempre perguntar</string>
+    <string name="OEBotPrivacyAlwaysAskInfo">Perguntar qual conta usar em cada nova conversa privada com bot. As conversas existentes mantêm as contas originais.</string>
+    <string name="OEBotPrivacyAskPrivacyInfo">Pergunta a conta em novos chats privados com bots. Grupos e bots inline mantêm a atual.</string>
+    <string name="OEBotPrivacyOff">Conta atual</string>
+</resources>

@@ -99,6 +99,13 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
     @Override
     public boolean onFragmentCreate() {
         super.onFragmentCreate();
+        // "Ler ao interagir" e "Enviar como agendado" nunca ficam ligados
+        // juntos. Quem ja tinha os dois salvos fica com o agendado, que e o
+        // comportamento que o AyuGhostUtils ja aplicava na pratica.
+        if (NekoConfig.markReadAfterSend.Bool() && NaConfig.INSTANCE.getGhostScheduledSend().Bool()) {
+            NekoConfig.markReadAfterSend.setConfigBool(false);
+            AyuState.setAllowReadPacket(false, -1);
+        }
         return true;
     }
 
@@ -167,12 +174,21 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
             NekoConfig.markReadAfterSend.toggleConfigBool();
             ((TextCheckCell) view).setChecked(NekoConfig.markReadAfterSend.Bool());
             AyuState.setAllowReadPacket(false, -1);
+            if (NekoConfig.markReadAfterSend.Bool() && NaConfig.INSTANCE.getGhostScheduledSend().Bool()) {
+                NaConfig.INSTANCE.getGhostScheduledSend().setConfigBool(false);
+                listAdapter.notifyItemChanged(scheduledSendRow, PARTIAL);
+            }
         } else if (position == sendWithoutSoundRow) {
             NaConfig.INSTANCE.getSilentMessageByDefault().toggleConfigBool();
             ((TextCheckCell) view).setChecked(NaConfig.INSTANCE.getSilentMessageByDefault().Bool());
         } else if (position == scheduledSendRow) {
             NaConfig.INSTANCE.getGhostScheduledSend().toggleConfigBool();
             ((TextCheckCell) view).setChecked(NaConfig.INSTANCE.getGhostScheduledSend().Bool());
+            if (NaConfig.INSTANCE.getGhostScheduledSend().Bool() && NekoConfig.markReadAfterSend.Bool()) {
+                NekoConfig.markReadAfterSend.setConfigBool(false);
+                AyuState.setAllowReadPacket(false, -1);
+                listAdapter.notifyItemChanged(markReadAfterSendRow, PARTIAL);
+            }
         } else if (position == showGhostInDrawerRow) {
             NekoConfig.showGhostInDrawer.toggleConfigBool();
             ((TextCheckCell) view).setChecked(NekoConfig.showGhostInDrawer.Bool());

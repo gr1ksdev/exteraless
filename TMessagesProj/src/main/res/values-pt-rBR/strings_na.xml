@@ -104,4 +104,6 @@
     <string name="VideoPlayerDecoderPreferSW">Preferir SW</string>
     <string name="VideoPlayerDecoderHardware">Apenas HW</string>
     <string name="VideoPlayerDecoderPreferHW">Preferir HW</string>
+    <string name="PushServiceTypeUnifiedGateway">Gateway do Unified Push</string>
+    <string name="DontScrollOnSend">Não rolar para baixo ao enviar</string>
 </resources>

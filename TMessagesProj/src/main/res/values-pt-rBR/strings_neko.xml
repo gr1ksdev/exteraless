@@ -270,4 +270,5 @@
     <string name="EmojiUseDefault">Usar emoji do sistema</string>
     <string name="Chat">Chats</string>
     <string name="Appearance">Aparência</string>
+    <string name="SaveCameraToGallery">Salvar mídia da câmera na galeria</string>
 </resources>
